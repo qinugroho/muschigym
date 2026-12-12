@@ -18,7 +18,9 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: 8.9
-      - run: gradle assembleDebug --stacktrace
+      - run: |
+          echo "sdk.dir=$ANDROID_HOME" > local.properties
+          gradle assembleDebug
       - uses: actions/upload-artifact@v4
         with:
           name: muschi-gym-debug-apk
